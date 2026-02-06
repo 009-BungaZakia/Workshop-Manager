@@ -1,0 +1,253 @@
+Sistem Manajemen Bengkel – Fullstack Express + React + Tailwind
+
+Buatkan saya aplikasi fullstack Sistem Manajemen Bengkel Modern menggunakan arsitektur terpisah:
+
+Backend: Node.js + Express JS
+
+Frontend: React JS (Vite) + Tailwind CSS
+
+Database: PostgreSQL
+
+Authentication: JWT
+
+Architecture: MVC (backend)
+
+REST API
+
+Clean & scalable structure
+
+Aplikasi harus production-ready dan modular.
+
+🔐 AUTHENTICATION + RBAC
+
+Implementasikan Role-Based Access Control (RBAC) dengan 3 role:
+
+admin
+
+montir
+
+customer
+
+Fitur:
+
+Register (customer only)
+
+Login
+
+Logout
+
+JWT access token
+
+Middleware protect route
+
+Role middleware
+
+Redirect sesuai role setelah login
+
+Password di-hash menggunakan bcrypt.
+
+🗄 DATABASE STRUCTURE
+
+Gunakan relational database dengan foreign key.
+
+Tabel yang wajib ada:
+
+users
+
+id
+
+name
+
+email
+
+password
+
+role (admin, montir, customer)
+
+created_at
+
+employees
+
+id
+
+user_id
+
+position
+
+status
+
+customers
+
+id
+
+user_id
+
+total_points
+
+items
+
+id
+
+name
+
+stock
+
+price
+
+services
+
+id
+
+customer_id
+
+montir_id
+
+status (menunggu, dikerjakan, selesai, pending_approval, approved, rejected)
+
+estimated_cost
+
+final_cost
+
+created_at
+
+service_items
+
+id
+
+service_id
+
+item_id
+
+quantity
+
+subtotal
+
+transactions
+
+id
+
+service_id
+
+total_price
+
+payment_status
+
+created_at
+
+approvals
+
+id
+
+service_id
+
+approved_by
+
+status
+
+note
+
+points_history
+
+id
+
+customer_id
+
+transaction_id
+
+points
+
+created_at
+
+👨‍💼 ADMIN FEATURES
+
+CRUD karyawan
+
+CRUD barang
+
+Lihat semua transaksi
+
+Filter transaksi (tanggal, customer, status)
+
+Approve / Reject servis
+
+Generate PDF laporan transaksi per periode
+
+Generate invoice PDF
+
+Gunakan library PDF (misalnya pdfkit).
+
+🔧 MONTIR FEATURES
+
+Lihat servis masuk
+
+Update status servis
+
+Tambah sparepart (service_items)
+
+Tambah estimasi biaya
+
+Ajukan approval
+
+Lihat riwayat pekerjaan sendiri
+
+👤 CUSTOMER FEATURES
+
+Register & login
+
+Buat request servis
+
+Lihat status servis (real-time polling setiap 10 detik)
+
+Lihat riwayat transaksi pribadi
+
+Sistem poin:
+
+Setiap transaksi selesai → tambah 10 poin
+
+🔄 WORKFLOW
+
+Customer buat request servis
+
+Montir update progress
+
+Montir ajukan approval
+
+Admin approve/reject
+
+Jika approve:
+
+Status jadi approved
+
+Transaction dibuat
+
+Customer dapat 10 poin
+
+📊 DASHBOARD
+
+Admin Dashboard:
+
+Total customer
+
+Total montir
+
+Total transaksi
+
+Total revenue
+
+Grafik pemasukan bulanan
+
+Montir Dashboard:
+
+Servis aktif
+
+Pending approval
+
+Servis selesai
+
+Customer Dashboard:
+
+Servis aktif
+
+Total transaksi
+
+Total poin
